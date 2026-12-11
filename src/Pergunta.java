@@ -1,11 +1,12 @@
 import java.util.List;
+import java.util.Optional;
 
 public class Pergunta {
     private int numero;
     private String enunciado;
     private List<Alternativa> alternativas;
 
-    public Pergunta(int numero, String enunciado, List<Alternativa> alternativas, Perfil perfilInvestimento) {
+    public Pergunta(int numero, String enunciado, List<Alternativa> alternativas) {
         this.numero = numero;
         this.enunciado = enunciado;
         this.alternativas = alternativas;
@@ -33,5 +34,11 @@ public class Pergunta {
 
     public void setAlternativas(List<Alternativa> alternativas) {
         this.alternativas = alternativas;
+    }
+
+    public Optional<Alternativa> buscarPorLetra(char letra) {
+        return alternativas.stream()
+                .filter(a -> a.getLetra() == letra)
+                .findFirst();
     }
 }
